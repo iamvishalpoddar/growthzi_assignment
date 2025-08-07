@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Growthzi Backend Test</title>
+</head>
+<body>
+  <h1>Test Growthzi APIs</h1>
+
+  <h2>Upload Resume</h2>
+  <form id="resumeForm">
+    <input type="file" id="resumeFile" />
+    <button type="submit">Upload</button>
+  </form>
+  <pre id="resumeOutput"></pre>
+
+  <h2>Translate Content</h2>
+  <button onclick="translateContent()">Translate</button>
+  <pre id="translateOutput"></pre>
+
+  <h2>Get Price</h2>
+  <button onclick="getPrice()">Get Price (IN)</button>
+  <pre id="priceOutput"></pre>
+
+<script>
+document.getElementById("resumeForm").onsubmit = async (e) => {
+  e.preventDefault();
+  let file = document.getElementById("resumeFile").files[0];
+  let formData = new FormData();
+  formData.append("file", file);
+
+  let res = await fetch("/api/upload_resume", { method: "POST", body: formData });
+  let data = await res.json();
+  document.getElementById("resumeOutput").innerText = JSON.stringify(data, null, 2);
+};
+
+// async function translateContent() {
+//   let res = await fetch("/api/translate", {
+//     method: "POST",
+//     headers: {"Content-Type": "application/json"},
+//     body: JSON.stringify({ content: { about: "Hello World" }, language: "hi" })
+//   });
+//   let data = await res.json();
+//   document.getElementById("translateOutput").innerText = JSON.stringify(data, null, 2);
+// }
+
+async function translateContent() {
+  const res = await fetch("/api/translate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      content: {
+          about: "Welcome to my portfolio!",
+          skills: "Python, Flask, MongoDB",
+          contact: "Reach me via email"
+      },
+      language: "hi"
+    })
+  });
+  const data = await res.json();
+  document.getElementById("translateOutput").innerText = JSON.stringify(data, null, 2);
+}
+
+async function getPrice() {
+  let res = await fetch("/api/get_price?country=IN");
+  let data = await res.json();
+  document.getElementById("priceOutput").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>

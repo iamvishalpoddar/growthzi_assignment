@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Growthzi Backend Assignment",
+    "_postman_id": "12345-abcde-67890",
+    "description": "Postman collection for Growthzi Backend APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upload Resume",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "resume.pdf"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/upload_resume",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "5000",
+          "path": ["api", "upload_resume"]
+        }
+      }
+    },
+    {
+      "name": "Translate Content",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": {\"about\": \"Hello Growthzi\"},\n  \"language\": \"fr\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/translate",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "5000",
+          "path": ["api", "translate"]
+        }
+      }
+    },
+    {
+      "name": "Get Price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/get_price?country=IN",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "5000",
+          "path": ["api", "get_price"],
+          "query": [{ "key": "country", "value": "IN" }]
+        }
+      }
+    }
+  ]
+}
